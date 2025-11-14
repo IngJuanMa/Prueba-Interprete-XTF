@@ -1,0 +1,419 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f2f2f2;
+  color: #e8edf7
+}
+
+header {
+  margin: 32px auto 18px;
+  max-width: 980px;
+  padding: 0 20px
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.7rem
+}
+
+header p {
+  margin: .5rem 0;
+  color: #9ca9c9
+}
+
+/* main {
+  max-width: 980px;
+  margin: 0 auto 40px;
+  padding: 0 20px
+} */
+
+.panel {
+  background: #111b30;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45)
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .04);
+  font-size: .8rem;
+  margin-top: 10px;
+  width: 50%;
+}
+
+.status.ok {
+  border-color: rgba(7, 110, 228, 0.678);
+  background:#00397a;
+}
+
+.status.warn {
+  border-color: rgba(222, 93, 13, 0.6);
+  background: rgba(238, 169, 9, 0.56);
+  color: black;
+}
+
+#viewer {
+  max-height: calc(95vh - 150px); /* ajusta según tu header */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0px; /* para evitar corte del scrollbar */
+  scroll-behavior: smooth;
+}
+
+/* Mejora el estilo del scrollbar */
+#viewer::-webkit-scrollbar {
+  width: 8px; 
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px
+}
+
+.tabs button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  color: #e8edf7;
+  background: rgba(255, 255, 255, .16);
+  cursor: pointer
+}
+
+.tabs button.active {
+  background: linear-gradient(135deg, #3d8dff, #40f0ff);
+  color: #0b1220
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: .9rem;
+  color: #9ca9c9
+}
+
+.records {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.records select {
+  background: #0b1220;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 8px;
+  color: #e8edf7;
+  padding: 6px 10px
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 5px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 1px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08)
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: #6b7489;
+  margin-bottom: 4px;
+  display: block;
+  font-weight: 600;
+  text-align: center;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, .4);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 8px;
+  padding: 8px;
+  color: #e8edf7;
+  font-size: .5rem;
+}
+
+
+.field input.readonly,
+.field textarea.readonly {
+  width: 100%;
+  background: #f8f9fc;
+  border: 1px solid #4c4d5236;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.80rem;
+  resize: none;
+  color: #333;
+}
+
+.field textarea {
+  min-height: 0.5em !important;
+  resize: vertical
+}
+
+.readonly {
+  background: rgba(0, 0, 0, .55);
+  border-style: dashed;
+  color: #c6cde0
+}
+
+.hint {
+  font-size: .85rem;
+  color: #9ca9c9;
+  margin-top: 8px
+}
+
+.hidden {
+  display: none !important
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .05);
+  color: #e8edf7;
+}
+
+.search-bar button {
+  background: linear-gradient(135deg, #3d8dff, #40f0ff);
+  border: none;
+  border-radius: 8px;
+  color: #0b1220;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.popup-panel {
+  position: absolute;
+  background: rgba(10, 15, 25, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #e8edf7;
+  padding: 8px;
+  min-width: 200px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.2s ease;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.popup-item {
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.popup-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popup-panel {
+  position: fixed;
+  top: 80px;
+  right: 40px;
+  background: rgba(10, 15, 25, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #e8edf7;
+  padding: 10px;
+  max-width: 260px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+}
+
+.popup-header button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.popup-item {
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.popup-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dynamic-btn {
+  background: #0096ff;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 6px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.dynamic-btn:hover {
+  background: #007bd4;
+}
+
+.tab-btn {
+  padding: 0.4em 0.8em;
+  background: #f3f6fc;
+  border: 1px solid #dce3f1;
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  cursor: pointer;
+  color: #4d5875;
+  font-weight: 500;
+  font-size: 0.9em;
+  transition: all 0.25s ease;
+  box-shadow: 0px 1px 2px rgba(0,0,0,0.05);
+}
+
+/* TAB hover */
+.tab-btn:hover {
+  background: #e9eef9;
+}
+/* TAB ACTIVA */
+.tab-btn.active {
+  background: #ffffff;
+  color: #00397a !important;
+  border-color: #bfd4f7;
+  box-shadow: 0px -2px 6px rgba(0,0,0,0.06);
+  font-weight: 600;
+}
+/* CONTENEDOR DE TABS */
+#tabHeader {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+/* CONTENEDOR DE TAB CONTENT */
+#tabContent {
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #dce3f1;
+  border-radius: 0 12px 12px 12px;
+  padding: 20px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.05);
+  max-height: 100%;
+}
+
+.sidebar-btn {
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: 8px;
+  background: transparent;
+  color: #d8e4f5;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sidebar-btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.sidebar-btn.active {
+  background: #0d6efd;
+  color: white;
+  font-weight: 600;
+}
+
+
+
+.titulo_Unidad{
+  background-color: #00397a;
+}
+
+/* Panel derecho dentro de renderUnidadEnPanel */
+.unidad-panel-content {
+  max-height: 480px;        /* puedes ajustar 480–600px */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+}
+
+/* Scrollbar bonito */
+.unidad-panel-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.unidad-panel-content::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 6px;
+}
+
+.unidad-panel-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.25);
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Visor Catastral · Captura_Geo_V1_4</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap (opcional pero útil) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Tu CSS personalizado -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body style="height: 100vh;">
+
+  <main class="p-2">
+
+    <div class="container-fluid border rounded-4 shadow bg-white" style="height:97vh;">
+      <div class="row h-100">
+
+        <!-- ======================
+             BARRA LATERAL
+        ======================= -->
+        <aside class="col-2 p-0 rounded-start-4 text-white d-flex flex-column"
+          style="background-color:#002f55;">
+
+          <!-- LOGO -->
+          <div class="p-3 text-center border-bottom border-light-subtle">
+            <img src="./assets/LogoArbi.png" width="40">
+            <div class="fw-bold mt-1">Visor Catastral</div>
+          </div>
+
+          <!-- MENÚ PRINCIPAL -->
+          <nav class="px-3 mt-3">
+            <ul class="nav flex-column text-white sidebar-menu">
+
+              <li class="nav-item mb-2">
+                <button class="sidebar-btn active" data-section="predio">Predio</button>
+              </li>
+
+              <li class="nav-item mb-2">
+                <button class="sidebar-btn" data-section="construccion">Construcciones</button>
+              </li>
+
+              <li class="nav-item mb-2">
+                <button class="sidebar-btn" data-section="derechos">Derechos</button>
+              </li>
+
+            </ul>
+          </nav>
+
+          <!-- ESTADÍSTICAS / PESTAÑAS -->
+          <div class="mt-auto p-3">
+            <div id="dataStats" class="small text-light"></div>
+          </div>
+
+        </aside>
+
+
+        <!-- ======================
+             PANEL PRINCIPAL
+        ======================= -->
+        <section class="col-10 p-4" >
+
+          <!-- BLOQUE SUPERIOR -->
+          <div id="metaInfo" class="mb-1 d-flex flex-column ">
+            <!-- <h4 class="fw-bolder" style="color: #002f55;">Datos del Predio</h4>
+            <small class="text-muted">Consulta información alfanumérica y geométrica</small>  -->
+            <p id="statusBadge" class="status mt-2 w-50"></p>
+          </div>
+
+          <!-- BUSCADOR -->
+          <div class="d-flex gap-2 mb-2">
+            <input id="searchInput" class="form-control" type="text" placeholder="Buscar por Número Predial...">
+            <button id="searchBtn" class="btn btn-primary px-4">Buscar</button>
+          </div>
+
+          <!-- VIEWER PRINCIPAL -->
+          <div id="viewer" class="viewer hidden">
+
+            <!-- PESTAÑAS -->
+            <div id="tabHeader" class="tab-header mb-0"></div>
+
+            <!-- CONTENIDO DEL REGISTRO -->
+            <div id="tabContent"></div>
+
+            <!-- MENSAJE VACÍO -->
+            <div id="dataEmpty" class="hint hidden mt-3">No hay datos para mostrar...</div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js2/main2.js"></script>
+
+</body>
+
+</html>
